@@ -22,4 +22,15 @@ public class LoginValidatorTest {
         assertFalse(LoginValidator.validName("123"));
         assertFalse(LoginValidator.validName(null));
     }
+
+    @Test
+    public void passwordValidationWorks() {
+        assertTrue(LoginValidator.validPassword("BridgeLabz1@"));
+        assertFalse(LoginValidator.validPassword("Ab1@"));
+        assertFalse(LoginValidator.validPassword("bridgelabz1@"));
+        assertFalse(LoginValidator.validPassword("BridgeLabz@"));
+        assertFalse(LoginValidator.validPassword("BridgeLabz1"));
+        assertFalse(LoginValidator.validPassword("BridgeLabz1@@"));
+        assertFalse(LoginValidator.validPassword(null));
+    }
 }
