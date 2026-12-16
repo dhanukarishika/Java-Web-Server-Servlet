@@ -1,0 +1,27 @@
+package com.bridgelabz.servlet;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/** Handles POST submitted from login.html. */
+@WebServlet("/LoginServlet")
+public class LoginServlet extends HttpServlet {
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        String user = request.getParameter("user");
+        String password = request.getParameter("pwd");
+        if (LoginValidator.authenticate(user, password)) {
+            request.setAttribute("user", user);
+            request.getRequestDispatcher("/LoginSuccess.jsp").forward(request, response);
+        } else {
+            request.setAttribute("error", "Invalid username or password.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+        }
+    }
+}
