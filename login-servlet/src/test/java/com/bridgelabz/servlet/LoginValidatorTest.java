@@ -12,4 +12,14 @@ public class LoginValidatorTest {
         assertFalse(LoginValidator.authenticate("Someone", "BridgeLabz1@"));
         assertFalse(LoginValidator.authenticate(null, null));
     }
+
+    @Test
+    public void nameValidationWorks() {
+        assertTrue(LoginValidator.validName("Narayan"));
+        assertTrue(LoginValidator.validName("Rishika"));
+        assertFalse(LoginValidator.validName("narayan"));
+        assertFalse(LoginValidator.validName("Na"));
+        assertFalse(LoginValidator.validName("123"));
+        assertFalse(LoginValidator.validName(null));
+    }
 }
