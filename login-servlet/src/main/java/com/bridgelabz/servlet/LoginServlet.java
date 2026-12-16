@@ -23,6 +23,13 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
+        if (!LoginValidator.validPassword(password)) {
+            request.setAttribute("error",
+                    "Password must have at least 8 characters, one uppercase letter, one digit and exactly one special character.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+            return;
+        }
+
         if (LoginValidator.authenticate(user, password)) {
             request.setAttribute("user", user);
             request.getRequestDispatcher("/LoginSuccess.jsp").forward(request, response);

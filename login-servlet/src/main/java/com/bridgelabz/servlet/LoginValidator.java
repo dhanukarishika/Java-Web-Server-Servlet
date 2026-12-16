@@ -13,8 +13,13 @@ public final class LoginValidator {
         return UserRegistration.validName(name);
     }
 
+    public static boolean validPassword(String password) {
+        return UserRegistration.validPassword(password);
+    }
+
     public static boolean authenticate(String user, String password) {
         return validName(user)
+                && validPassword(password)
                 && DEMO_USERNAME.equals(user)
                 && DEMO_PASSWORD.equals(password);
     }
