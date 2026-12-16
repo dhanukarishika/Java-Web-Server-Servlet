@@ -1,5 +1,7 @@
 package com.bridgelabz.servlet;
 
+import com.bridgelabz.registration.UserRegistration;
+
 public final class LoginValidator {
 
     private static final String DEMO_USERNAME = "Narayan";
@@ -7,8 +9,13 @@ public final class LoginValidator {
 
     private LoginValidator() {}
 
+    public static boolean validName(String name) {
+        return UserRegistration.validName(name);
+    }
+
     public static boolean authenticate(String user, String password) {
-        return DEMO_USERNAME.equals(user)
+        return validName(user)
+                && DEMO_USERNAME.equals(user)
                 && DEMO_PASSWORD.equals(password);
     }
 }

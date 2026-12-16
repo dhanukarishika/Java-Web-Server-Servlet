@@ -16,6 +16,13 @@ public class LoginServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         String user = request.getParameter("user");
         String password = request.getParameter("pwd");
+        if (!LoginValidator.validName(user)) {
+            request.setAttribute("error",
+                    "Name must start with a capital letter and contain at least 3 letters.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+            return;
+        }
+
         if (LoginValidator.authenticate(user, password)) {
             request.setAttribute("user", user);
             request.getRequestDispatcher("/LoginSuccess.jsp").forward(request, response);
