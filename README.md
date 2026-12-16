@@ -1,161 +1,155 @@
-# Java Web Server & Login Servlet — BridgeLabz Learning Assignments
+# Java Web Server and Servlet Assignments
 
-**Author:** Rishika Dhanuka  
-**Tech stack:** Java 17, Maven, Java HttpServer, Java Servlet API 4.0.1, JSP, Apache Tomcat 9  
-**Status:** Source implementation prepared; run and verify locally before marking tested.
+## Overview
 
-## Assignment overview
+This repository contains BridgeLabz learning assignments
+covering web servers, HTTP communication, Apache Tomcat,
+Java Servlets, user registration and login validation.
 
-This repository completes the two assigned live-class problems:
+## Technologies Used
 
-| Module | What is implemented | Reference |
-|---|---|---|
-| `simple-web-server` | Java `HttpServer` on port 9000; `/`, `/echoHeader`, `/echoGet`, `/echoPost`; responses through output stream | `tomcat1.pdf`, pages 7–11 |
-| `login-servlet` | First servlet (`/FirstServlet`), login HTML form, POST login servlet, success JSP and failure page, predefined demo account | `tomcat2.pdf`, pages 2–20 |
-| `login-servlet` extensions | UC3 uppercase-first-letter name with minimum 3 letters; UC4 password with minimum 8 characters, uppercase, digit, exactly one special character | `tomcat2.pdf`, pages 21–22 |
+- Java 17
+- Maven
+- Apache Tomcat 9
+- Java Servlet API
+- JSP and HTML
+- Nginx
+- JSON Server
+- JUnit
+- Git and GitHub
 
-> **Version compatibility:** The course PDF uses `javax.servlet`, so this project targets **Tomcat 9** (not Tomcat 10/11, which use `jakarta.servlet`). This demo intentionally uses a hardcoded test account; it is **not production-grade authentication**.
+## Implemented Use Cases
 
-## Directory structure
-
-```text
-Java-Web-Server-Servlet-Assignments/
-├── pom.xml                        # Parent Maven multi-module project
-├── simple-web-server/
-│   ├── pom.xml
-│   └── src/main/java/com/bridgelabz/web/SimpleHttpServer.java
-└── login-servlet/
-    ├── pom.xml
-    ├── src/main/java/com/bridgelabz/servlet/
-    │   ├── FirstServlet.java
-    │   ├── LoginServlet.java
-    │   └── LoginValidator.java
-    ├── src/main/webapp/
-    │   ├── index.jsp
-    │   ├── login.html
-    │   ├── login.jsp
-    │   ├── LoginSuccess.jsp
-    │   └── WEB-INF/web.xml
-    └── src/test/java/com/bridgelabz/servlet/LoginValidatorTest.java
-```
-
-## Requirements
-
-- Java JDK **17 or later** (`java -version`)
-- Maven 3.8+ (`mvn -version`)
-- **Apache Tomcat 9** for the servlet module
-- IntelliJ IDEA or a terminal. IntelliJ **Community** supports Maven builds, but not the built-in Tomcat application server integration; deploy the WAR directly to Tomcat instead.
-
-On macOS, install prerequisites if missing:
-
-```bash
-brew install openjdk@17 maven tomcat@9
-```
-
-Make sure `java -version` uses the intended JDK. Homebrew's Tomcat 9 may be keg-only; `brew info tomcat@9` explains how to locate it.
-
-## 1. Run the simple Java HTTP server
-
-Open the repository root as a Maven project in IntelliJ. In the terminal:
-
-```bash
-mvn -pl simple-web-server compile exec:java
-```
-
-Open **http://localhost:9000/**. In another terminal:
-
-```bash
-curl -i http://localhost:9000/
-curl -i -H 'X-Student: Rishika' http://localhost:9000/echoHeader
-curl -i 'http://localhost:9000/echoGet?name=Rishika&course=Java'
-curl -i -X POST http://localhost:9000/echoPost -d 'name=Rishika&topic=Servlet'
-```
-
-Use Ctrl+C to stop. If port 9000 is in use, run `mvn -pl simple-web-server compile exec:java -Dexec.args=9001` and use port 9001 in the URLs.
-
-### Expected output
-
-- `/` -> `Java web server is running!...`
-- `/echoHeader` -> request header map
-- `/echoGet?...` -> parsed query parameters
-- `POST /echoPost` -> parsed form body parameters
-- unsupported HTTP methods -> HTTP 405
-
-## 2. Build and run the Login Servlet
-
-Build all modules and run unit tests:
-
-```bash
-mvn clean verify
-```
-
-The deployable WAR will be **`login-servlet/target/login-servlet.war`**.
-
-### Option A: Tomcat 9 installation (works with IntelliJ Community)
-
-1. Install and start **Tomcat 9**. Find its `webapps` directory (often `/opt/homebrew/opt/tomcat@9/libexec/webapps` on Apple Silicon, but check `brew info tomcat@9`).
-2. Copy `login-servlet/target/login-servlet.war` to Tomcat's `webapps/` directory.
-3. Start Tomcat using its `bin/catalina.sh run` (from the Tomcat installation's `libexec` directory).
-4. Browse **http://localhost:8080/login-servlet/** and **http://localhost:8080/login-servlet/login.html**.
-
-Example commands, substituting your Tomcat location:
-
-```bash
-export CATALINA_HOME="$(brew --prefix tomcat@9)/libexec"
-cp login-servlet/target/login-servlet.war "$CATALINA_HOME/webapps/"
-"$CATALINA_HOME/bin/catalina.sh" run
-```
-
-If Tomcat is already running, copy the WAR then reload/deploy as appropriate. Stop nginx or another service bound to 8080; the PDF also notes the port conflict.
-
-### Option B: IntelliJ IDEA Ultimate
-
-In **Run > Edit Configurations** add **Tomcat Server > Local**, configure **Tomcat 9 Home**, add the `login-servlet:war exploded` deployment and set application context `/login-servlet`, then run. (The course slides use this approach.)
-
-### Test in browser
-
-| Address | Expected result |
+| Assignment | Description |
 |---|---|
-| `http://localhost:8080/login-servlet/` | Home with links |
-| `http://localhost:8080/login-servlet/FirstServlet` | Hello World! My First Servlet |
-| `http://localhost:8080/login-servlet/login.html` | Login form |
-| Login `Narayan` / `BridgeLabz1@` | Login success page |
-| Any incorrect credentials | Login failed page |
+| Simple Web Server | Java HTTP Server with request handlers |
+| User Registration Module | Reusable name and password validation |
+| Servlet UC1 | FirstServlet and Tomcat deployment |
+| Servlet UC2 | Login form and predefined user authentication |
+| Servlet UC3 | Name validation |
+| Servlet UC4 | Password validation |
+| Nginx | Static content serving and reverse proxy |
 
-### Test with CURL
+## Branch Structure
 
-```bash
-curl -i http://localhost:8080/login-servlet/FirstServlet
-curl -i -X POST http://localhost:8080/login-servlet/LoginServlet \
-  -d 'user=Narayan&pwd=BridgeLabz1%40'
-curl -i -X POST http://localhost:8080/login-servlet/LoginServlet \
-  -d 'user=Wrong&pwd=Wrong'
-```
+| Branch | Purpose |
+|---|---|
+| main | Project documentation |
+| develop | Integrated implementations |
+| feature/simple-web-server | Java HTTP Server |
+| feature/UC1-UserRegistrationModule | User registration module |
+| feature/Servlet-UC1-FirstServlet | First Servlet |
+| feature/Servlet-UC2-LoginServlet | Login Servlet |
+| feature/Servlet-UC3-NameValidation | Name validation |
+| feature/Servlet-UC4-PasswordValidation | Password validation |
 
-## Concepts demonstrated
+## Project Structure
 
-- **HttpServer:** built into the JDK; creates HTTP contexts and handlers.
-- **HttpExchange:** holds request method, headers, URI, body, and response stream.
-- **Servlet:** Java class invoked inside a servlet container (Tomcat).
-- **`@WebServlet`:** maps a URL pattern to a servlet class.
-- **`doGet` / `doPost`:** handle HTTP GET and POST methods.
-- **`HttpServletRequest` / `HttpServletResponse`:** represent inbound request and outbound response.
-- **JSP:** server-side view used to display login success.
-- **WAR:** deployable web archive output from Maven.
+The develop branch contains:
 
-## Git branches and recommended commit history
+    Java-Web-Server-Servlet/
+    ├── simple-web-server/
+    ├── user-registration/
+    ├── login-servlet/
+    ├── nginx-demo/
+    ├── pom.xml
+    └── .gitignore
 
-The PDFs demonstrate web/servlet setup but **do not specify Git branch names or commit messages**. This repository uses a clear recommended convention:
+## Getting Started
 
-- `main` — stable work
-- `feature/simple-web-server` — first assignment
-- `feature/login-servlet` — second assignment
-- messages: `[Rishika Dhanuka]: implemented simple Java HTTP server` and `[Rishika Dhanuka]: implemented login servlet with validation`
+Clone the repository:
 
-See **[GITHUB_PUSH_GUIDE.md](GITHUB_PUSH_GUIDE.md)** for step-by-step setup, branching, commits, GitHub pushes and pull requests.
+    git clone https://github.com/dhanukarishika/Java-Web-Server-Servlet.git
+    cd Java-Web-Server-Servlet
+    git switch develop
 
-## Scope / notes
+Build the project:
 
-- No database or registration backend is required for these two listed assignments.
-- The course's separate user-registration slide (`tomcat1.pdf` page 15) is outside this requested pair.
-- The hardcoded demo credentials are deliberately visible. Never reuse them or this code for real passwords.
+    mvn clean package
+
+Run unit tests:
+
+    mvn clean test
+
+## Simple Java Web Server
+
+The Java HTTP Server runs on port 9000.
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| / | GET | Welcome response |
+| /echoHeader | GET | Request headers |
+| /echoGet | GET | Query parameters |
+| /echoPost | POST | Request body |
+
+## Servlet Application
+
+Deploy the generated login-servlet.war file from
+login-servlet/target/ to the Tomcat webapps directory.
+
+Start Apache Tomcat and access:
+
+- http://localhost:8080/login-servlet/
+- http://localhost:8080/login-servlet/FirstServlet
+- http://localhost:8080/login-servlet/login.html
+
+### Demo Login Credentials
+
+- Username: Narayan
+- Password: BridgeLabz1@
+
+These credentials are for educational purposes only.
+
+### Validation Rules
+
+Name:
+
+- Must start with an uppercase letter.
+- Must contain at least three letters.
+
+Password:
+
+- Minimum eight characters.
+- At least one uppercase letter.
+- At least one numeric digit.
+- Exactly one special character.
+
+## Nginx and Reverse Proxy
+
+Start JSON Server:
+
+    npx --yes json-server@0.17.4 nginx-demo/db.json --port 3000
+
+Validate and start Nginx:
+
+    nginx -p "$PWD/nginx-demo/" -c nginx.conf -t
+    nginx -p "$PWD/nginx-demo/" -c nginx.conf
+
+Endpoints:
+
+- Static website: http://localhost:8081/
+- JSON Server: http://localhost:3000/employees
+- Reverse proxy: http://localhost:8081/api/employees
+
+Stop Nginx:
+
+    nginx -p "$PWD/nginx-demo/" -c nginx.conf -s stop
+
+## Learning Outcomes
+
+- Understanding HTTP request and response handling.
+- Working with Java HTTP Server.
+- Configuring Nginx and reverse proxy.
+- Deploying servlet applications using Apache Tomcat.
+- Handling HTML forms and JSP responses.
+- Implementing reusable validation logic.
+- Writing unit tests using JUnit.
+- Following feature-based Git branching and development.
+
+## Author
+
+**Rishika Dhanuka**
+
+BridgeLabz Training Assignments
+
+GitHub: [dhanukarishika](https://github.com/dhanukarishika)
